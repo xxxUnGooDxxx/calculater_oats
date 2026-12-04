@@ -371,7 +371,7 @@
     <span class="logo">
       <img src="assets/beeline_business_logo.png" alt="билайн бизнес" height="30">
     </span>
-    <span class="sub">Калькулятор Облачной АТС<br>прайс 01-26 · цены с НДС</span>
+    <span class="sub">Калькулятор Облачной АТС<br>прайс 12-2026 · цены с НДС</span>
   </header>
 
   <!-- HERO -->
@@ -440,7 +440,7 @@
           </div>
           <div class="row">
             <div class="lbl"><span class="lt">Всего сотрудников<button type="button" class="help" data-tip="Сколько сотрудников смогут принимать и совершать звонки через АТС со своими настройками и статистикой." aria-label="Подробнее">?</button></span><div class="d">Сверх пакета — 203,33 ₽/мес за сотрудника</div></div>
-            <div class="ctl"><span class="price-tag" id="pt-emp"></span><div class="stepper" data-num="employees"><button data-d="-1">−</button><input type="number" id="i-employees" value="4" min="0"><button data-d="1">+</button></div></div>
+            <div class="ctl"><span class="price-tag" id="pt-emp"></span><div class="stepper" data-num="employees"><button data-d="-1">−</button><input type="number" id="i-employees" value="6" min="0"><button data-d="1">+</button></div></div>
           </div>
           <div class="row">
             <div class="lbl"><span class="lt">Доп. линии одновременных разговоров<button type="button" class="help" data-tip="Сколько разговоров может идти одновременно. Больше линий — в час пик никто не стоит в очереди на дозвон." aria-label="Подробнее">?</button></span><div class="d" id="d-line">152,50 ₽/мес за линию</div></div>
@@ -662,7 +662,7 @@
         <table class="det" id="det-table"><tbody></tbody></table>
 
         <div class="disclaim">
-          Расчёт носит информационный характер и не является публичной офертой. Цены указаны в рублях с учётом НДС (кроме Голосового робота и Колл-центра PRO, не облагаемых НДС по пп.26 ч.2 ст.149 НК РФ) и не включают надбавку к тарифам в размере 1,2%. Расчёт не включает стоимость сервисов «Этикетка» и «МАВ». Источник: прайс «Облачная АТС» билайн (01-26).
+          Расчёт носит информационный характер и не является публичной офертой. Цены указаны в рублях с учётом НДС (кроме Голосового робота и Колл-центра PRO, не облагаемых НДС по пп.26 ч.2 ст.149 НК РФ) и не включают надбавку к тарифам в размере 1,2%. Расчёт не включает стоимость сервисов «Этикетка» и «МАВ». Источник: прайс «Облачная АТС» билайн (12-2026).
           <div class="disclaim-links">
             Уточнить цены и детали можно в документах:
             <span class="dl-group"><b>Этикетка</b> — оферта: <a href="https://static.beeline.ru/upload/images/business/doc/oferta-etiketka.pdf" target="_blank" rel="noopener">открыть</a><span class="pdf-url">https://static.beeline.ru/upload/images/business/doc/oferta-etiketka.pdf</span>; тарифы: <a href="https://static.beeline.ru/upload/images/business/doc/10-2025-usloviya-tarifikacii-etiketka.pdf" target="_blank" rel="noopener">открыть</a><span class="pdf-url">https://static.beeline.ru/upload/images/business/doc/10-2025-usloviya-tarifikacii-etiketka.pdf</span></span>
@@ -704,7 +704,7 @@
 <script>
 /* ---------------- DATA ---------------- */
 const PLANS = [
-  {id:'min', name:'Минимальный', fee:965.83,  numbers:2,  employees:4,  channels:10,  lines:5, extraChannel:101.67, extraLine:254.17, sip:1270.83},
+  {id:'min', name:'Минимальный', fee:1290,    numbers:2,  employees:6,  channels:10,  lines:5, extraChannel:101.67, extraLine:254.17, sip:1270.83},
   {id:'base',name:'Базовый',     fee:1819.83, numbers:3,  employees:10, channels:20,  lines:5, extraChannel:50.83,  extraLine:254.17, sip:1270.83},
   {id:'std', name:'Стандартный', fee:3548.17, numbers:5,  employees:20, channels:40,  lines:5, extraChannel:50.83,  extraLine:152.50, sip:762.50},
   {id:'pro', name:'Профессиональный', fee:8123.17, numbers:10, employees:50, channels:100, lines:5, extraChannel:50.83, extraLine:152.50, sip:762.50},
@@ -767,8 +767,8 @@ const CC   = {day:{label:'1 день',price:150,type:'m'},'3m':{label:'3 мес�
 
 /* ---------------- STATE ---------------- */
 const S = {
-  plan:'min',
-  numbers:2, employees:4, lines:0, channels:0,
+  plan:PLANS[0].id,
+  numbers:PLANS[0].numbers, employees:PLANS[0].employees, lines:0, channels:0,
   atc:{}, atcQty:{}, // id->bool, id->qty
   track:{}, trackQty:{},
   mtPack:'', mtPeriod:1, mtMail:0, mt8800:0,
